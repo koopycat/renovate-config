@@ -8,18 +8,19 @@
   ],
   "ignorePresets": [":pinDevDependencies", ":maintainLockFilesWeekly"],
   "timezone": "Europe/Berlin",
-  "schedule": ["before 6am on monday"],
   "labels": ["dependencies"],
   "rangeStrategy": "bump",
-  "prConcurrentLimit": 5,
+  "prConcurrentLimit": 10,
   "semanticCommits": "enabled",
   "semanticCommitType": "build",
   "semanticCommitScope": "deps",
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true,
+    "osvVulnerabilitySummary": "unresolved"
+  },
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
   "osvVulnerabilityAlerts": true,
-  "dependencyDashboardOSVVulnerabilitySummary": "unresolved",
   "postUpdateOptions": ["gomodTidy"],
   "vulnerabilityAlerts": {
     "labels": ["security"]
@@ -30,7 +31,7 @@
   },
   "packageRules": [
     {
-      "description": "One PR a week for everything minor or patch",
+      "description": "Group minor and patch updates in one PR",
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "routine"
     },
@@ -62,6 +63,14 @@
       "groupName": "actions",
       "semanticCommitType": "ci",
       "semanticCommitScope": "deps"
+    },
+    {
+      "description": "Allow Docker PRs without a push timestamp on these registries; require manual review",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/**", "lscr.io/**", "quay.io/**", "mcr.microsoft.com/**"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "automerge": false,
+      "prBodyNotes": ["Check the image age before merging: Renovate may not have a push timestamp for this registry."]
     }
   ]
 }

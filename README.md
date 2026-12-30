@@ -17,12 +17,16 @@ Install the [Renovate GitHub app](https://github.com/apps/renovate) on the repo 
 
 | Update | Result |
 |---|---|
-| minor + patch | one `routine` PR a week (Monday before 06:00 Berlin), after 7 days (patches 3) |
+| minor + patch | one grouped `routine` PR, after 7 days (patches 3) |
 | major | no PR until ticked on the Dependency Dashboard, after 30 days |
 | GitHub Actions | own `actions` PR, pinned to commit SHAs |
 | image digests | one `digests` PR |
 | security | PR at once, label `security`, GitHub alerts and OSV |
 | lockfile | refreshed monthly |
+
+Renovate can open PRs on any run, up to 10 at once. For Docker images on GHCR, LSCR, Quay and
+Microsoft Container Registry, Renovate can lack a push timestamp. Check the release age manually
+before merging those PRs, including grouped updates. Known timestamps still enforce the cooldown.
 
 Built on `config:best-practices`; it opts out of `:pinDevDependencies` and the weekly lockfile PR. The dashboard also lists CVEs that have no fix yet. Tool versions in a Dockerfile `ENV`/`ARG` or a workflow `env:` are tracked when annotated with `# renovate: datasource=npm depName=pnpm` on the line above.
 
